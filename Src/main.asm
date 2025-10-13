@@ -19,7 +19,7 @@ puts:
 .loop:
     lodsd   ;loads next character into al
     or al, al ; verify next character is null
-    jz done
+    jz .done
 
     mov ah, 0x0e
     mov bh, 0
@@ -51,7 +51,7 @@ main:
 .halt:
     jmp .halt
 
-message: 'Welcome to Project Arohan!!!', ENDL, 0
+message: db 'Welcome to Project Arohan!!!', ENDL, 0
 
 times 510-($-$$) db 0
 dw 0AA55h
